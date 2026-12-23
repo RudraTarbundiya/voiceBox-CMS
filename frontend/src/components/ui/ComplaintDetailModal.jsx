@@ -26,23 +26,30 @@ function AttachmentItem({ file, complaintId, attachmentIndex }) {
     };
 
     return (
-        <div className="rounded-lg border bg-muted/20 overflow-hidden">
-            <div className="flex items-center justify-between p-3">
-                <div className="flex items-center gap-3 min-w-0">
-                    {isAudioFile(file.mimetype) ? (
-                        <Mic className="h-5 w-5 text-primary shrink-0" />
-                    ) : (
-                        <FileText className="h-5 w-5 text-muted-foreground shrink-0" />
-                    )}
-                    <div className="min-w-0">
-                        <p className="text-sm font-medium truncate">{file.originalName}</p>
+        <div className="rounded-xl border bg-card/80 p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/20">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-start gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        {isAudioFile(file.mimetype) ? (
+                            <Mic className="h-5 w-5" />
+                        ) : (
+                            <FileText className="h-5 w-5" />
+                        )}
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <p className="truncate text-sm font-semibold">{file.originalName}</p>
+                            <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                                {isAudioFile(file.mimetype) ? 'Audio' : 'File'}
+                            </span>
+                        </div>
                         <p className="text-xs text-muted-foreground">{(file.size / 1024).toFixed(1)} KB</p>
                     </div>
                 </div>
                 <Button
                     variant="outline"
                     size="sm"
-                    className="gap-1"
+                    className="gap-1 sm:self-center"
                     onClick={handleDownload}
                     disabled={loadingUrl}
                 >

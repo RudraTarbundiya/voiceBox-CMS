@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "VoiceBoxSans";
+  src: url("/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
+  --font-sans: "VoiceBoxSans", ui-sans-serif, system-ui, sans-serif;
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -85,8 +94,17 @@
     @apply border-border;
   }
 
+  html {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at top, rgba(59, 130, 246, 0.14), transparent 32%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    min-height: 100vh;
   }
 }
 

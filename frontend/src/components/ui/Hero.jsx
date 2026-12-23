@@ -21,20 +21,12 @@ function Microphone() {
             <group ref={micRef} scale={1.5}>
                 {/* Mic Head */}
                 <Sphere args={[1, 32, 32]} position={[0, 2, 0]}>
-                    <MeshDistortMaterial
-                        color="#3b82f6"
-                        emissive="#2563eb"
-                        emissiveIntensity={2}
-                        wireframe
-                        speed={2}
-                        distort={0.3}
-                        roughness={0.2}
-                    />
+                    <meshStandardMaterial color="#0000b3" metalness={0.15} roughness={0.35} />
                 </Sphere>
 
                 {/* Mic Body/Handle */}
                 <Cylinder args={[0.3, 0.3, 2, 16]} position={[0, 0.5, 0]}>
-                    <meshStandardMaterial color="#94a3b8" metalness={0.8} roughness={0.2} />
+                    <meshStandardMaterial color="#ffffff" metalness={0.2} roughness={0.45} />
                 </Cylinder>
 
                 {/* Glowing Rings (Sound Waves) */}
@@ -42,7 +34,7 @@ function Microphone() {
                     <mesh key={i} position={[0, 2, 0]} rotation={[Math.PI / 2, 0, 0]}>
                         <torusGeometry args={[1 + i * 0.8, 0.02, 16, 100]} />
                         <meshBasicMaterial
-                            color="#60a5fa"
+                            color="#22d3ee"
                             transparent
                             opacity={0.3 / i}
                         />
@@ -73,11 +65,11 @@ export function Hero() {
     }, []);
 
     return (
-        <div className="relative w-full h-screen bg-background overflow-hidden flex items-center justify-center">
+        <div className="relative w-full min-h-[calc(100vh-4rem)] bg-background overflow-hidden flex items-center justify-center px-4 py-10 sm:py-14">
 
             {/* 3D Background Canvas */}
             <div className="absolute inset-0 z-0 pointer-events-none">
-                <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+                <Canvas camera={{ position: [0, -0.2, 8.5], fov: 50 }}>
                     <ambientLight intensity={0.5} />
                     <directionalLight position={[10, 10, 5]} intensity={1.5} />
                     <pointLight position={[-10, -10, -5]} color="#3b82f6" intensity={2} />
@@ -98,14 +90,17 @@ export function Hero() {
             </div>
 
             {/* Content Overlay */}
-            <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pointer-events-auto">
+            <div className="relative z-10 text-center max-w-4xl mx-auto pointer-events-auto pt-10 sm:pt-14">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 >
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-6 drop-shadow-lg">
-                        Your Voice Can <span className="text-primary glow-text">Fix the System.</span>
+                    <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[0.95] mb-6 drop-shadow-lg">
+                        <span className="block hero-lead-text glow-text">Your Voice Can</span>
+                        <span className="block bg-linear-to-r from-sky-200 via-blue-400 to-cyan-300 bg-clip-text text-transparent glow-text">
+                            Fix the System.
+                        </span>
                     </h1>
                 </motion.div>
 
@@ -142,7 +137,13 @@ export function Hero() {
             <style dangerouslySetInnerHTML={{
                 __html: `
         .glow-text {
-          text-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+                                        text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 45px rgba(34, 211, 238, 0.35);
+                }
+                .hero-lead-text {
+                                        color: #666666;
+                }
+                .dark .hero-lead-text {
+                                        color: hsl(var(--foreground) / 0.95);
         }
       `}} />
         </div>

@@ -47,7 +47,7 @@ export default function CoordinatorDashboard() {
                     <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
                 </div>
             ) : (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="space-y-4">
                     <AnimatePresence>
                         {complaints.map((complaint, i) => (
                             <motion.div
@@ -57,26 +57,29 @@ export default function CoordinatorDashboard() {
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.3, delay: i * 0.05 }}
                             >
-                                <Card className="h-full flex flex-col hover:border-primary/50 transition-colors cursor-pointer" onClick={() => setSelectedComplaint(complaint)}>
-                                    <CardHeader className="pb-3 border-b">
-                                        <div className="flex justify-between items-start gap-4">
-                                            <CardTitle className="text-base line-clamp-1">{complaint.title}</CardTitle>
-                                            <Badge variant={complaint.status.toLowerCase()}>{complaint.status.replace('_', ' ')}</Badge>
+                                <Card className="overflow-hidden border bg-card/80 shadow-sm transition-all duration-200 hover:border-primary/50 hover:bg-muted/20 cursor-pointer" onClick={() => setSelectedComplaint(complaint)}>
+                                    <div className="flex flex-col md:flex-row">
+                                        <div className="border-b border-border/60 p-5 md:flex-[1.4] md:border-b-0 md:border-r">
+                                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                                <div>
+                                                    <CardTitle className="text-base leading-tight line-clamp-1">{complaint.title}</CardTitle>
+                                                </div>
+                                                <Badge variant={complaint.status.toLowerCase()}>{complaint.status.replace('_', ' ')}</Badge>
+                                            </div>
                                         </div>
-                                        <p className="text-xs text-muted-foreground mt-1">
-                                            {new Date(complaint.createdAt).toLocaleDateString()} • {complaint.category}
-                                        </p>
-                                    </CardHeader>
-                                    <CardContent className="pt-4 flex-1">
-                                        <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
-                                            {complaint.description}
-                                        </p>
-                                        <div className="flex justify-end gap-2 mt-auto">
-                                            <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedComplaint(complaint); }}>
-                                                View Details
-                                            </Button>
+
+                                        <div className="flex flex-col justify-between gap-4 p-5 md:flex-[0.8]">
+                                            <div className="space-y-1 rounded-xl border bg-muted/20 p-4">
+                                                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Submitted By</p>
+                                                <p className="text-sm font-semibold">{complaint.createdBy?.name || 'Unknown User'}</p>
+                                            </div>
+                                            <div className="flex justify-end gap-2">
+                                                <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedComplaint(complaint); }}>
+                                                    View Details
+                                                </Button>
+                                            </div>
                                         </div>
-                                    </CardContent>
+                                    </div>
                                 </Card>
                             </motion.div>
                         ))}

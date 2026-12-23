@@ -146,7 +146,7 @@ export default function AdminDashboard() {
                     <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
                 </div>
             ) : (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="space-y-4">
                     <AnimatePresence>
                         {filteredComplaints.map((complaint, i) => (
                             <motion.div
@@ -156,36 +156,29 @@ export default function AdminDashboard() {
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.3, delay: i * 0.05 }}
                             >
-                                <Card className="h-full flex flex-col hover:border-primary/50 transition-all duration-200 hover:scale-[1.01] cursor-pointer" onClick={() => setSelectedComplaint(complaint)}>
-                                    <CardHeader className="pb-3 border-b">
-                                        <div className="flex justify-between items-start gap-4">
-                                            <CardTitle className="text-base line-clamp-1">{complaint.title}</CardTitle>
-                                            <Badge variant={complaint.status.toLowerCase()}>{complaint.status.replace('_', ' ')}</Badge>
+                                <Card className="overflow-hidden border bg-card/80 shadow-sm transition-all duration-200 hover:border-primary/50 hover:bg-muted/20 cursor-pointer" onClick={() => setSelectedComplaint(complaint)}>
+                                    <div className="flex flex-col md:flex-row">
+                                        <div className="border-b border-border/60 p-5 md:flex-[1.35] md:border-b-0 md:border-r">
+                                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                                <div>
+                                                    <CardTitle className="text-base leading-tight line-clamp-1">{complaint.title}</CardTitle>
+                                                </div>
+                                                <Badge variant={complaint.status.toLowerCase()}>{complaint.status.replace('_', ' ')}</Badge>
+                                            </div>
                                         </div>
-                                        <div className="flex justify-between items-center mt-1">
-                                            <p className="text-xs text-muted-foreground">{new Date(complaint.createdAt).toLocaleDateString()}</p>
-                                            {complaint.assignedDepartment && (
-                                                <p className="text-xs font-semibold px-2 py-0.5 rounded bg-muted">
-                                                    {complaint.assignedDepartment}
-                                                </p>
-                                            )}
+
+                                        <div className="flex flex-col justify-between gap-4 p-5 md:flex-[0.95]">
+                                            <div className="space-y-1 rounded-xl border bg-muted/20 p-4">
+                                                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Submitted By</p>
+                                                <p className="text-sm font-semibold">{complaint.createdBy?.name || 'Unknown User'}</p>
+                                            </div>
+                                            <div className="flex justify-end gap-2">
+                                                <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedComplaint(complaint); }}>
+                                                    View Details
+                                                </Button>
+                                            </div>
                                         </div>
-                                    </CardHeader>
-                                    <CardContent className="pt-4 flex-1">
-                                        <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                                            {complaint.description}
-                                        </p>
-                                        <div className="mb-3 rounded-md border bg-muted/20 px-3 py-2">
-                                            <p className="text-xs font-medium text-muted-foreground">Submitted By</p>
-                                            <p className="text-sm font-medium">{complaint.createdBy?.name || 'Unknown User'}</p>
-                                            <p className="text-xs text-muted-foreground">{complaint.createdBy?.email || 'No email available'}</p>
-                                        </div>
-                                        <div className="flex justify-end gap-2 mt-auto">
-                                            <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedComplaint(complaint); }}>
-                                                View Details
-                                            </Button>
-                                        </div>
-                                    </CardContent>
+                                    </div>
                                 </Card>
                             </motion.div>
                         ))}
